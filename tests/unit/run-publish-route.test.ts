@@ -91,14 +91,14 @@ describe("run publish route", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/publish`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({
-					kind: "policy",
+		const response = await fetch(`${base}/runs/${RUN_ID}/publish`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({
+				kind: "policy",
 				key: "policy/default",
 				scope: "team",
 				writeTarget: "ws",

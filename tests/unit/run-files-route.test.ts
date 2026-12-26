@@ -101,10 +101,9 @@ describe("run files route", () => {
 		}
 		const base = `http://127.0.0.1:${address.port}`;
 
-			const runResponse = await fetch(
-				`${base}/runs/01HS7Z6E5R4W6NED8MH4D9Y6A0`,
-				{ headers: RUN_SCOPE_HEADERS },
-			);
+		const runResponse = await fetch(`${base}/runs/01HS7Z6E5R4W6NED8MH4D9Y6A0`, {
+			headers: RUN_SCOPE_HEADERS,
+		});
 		expect(runResponse.status).toBe(200);
 		const runPayload = (await runResponse.json()) as {
 			status: string;
@@ -113,10 +112,10 @@ describe("run files route", () => {
 		expect(runPayload.status).toBe("awaiting_approval");
 		expect(runPayload.files.entries[0]?.path).toBe("project/proof.txt");
 
-			const filesResponse = await fetch(
-				`${base}/runs/01HS7Z6E5R4W6NED8MH4D9Y6A0/files`,
-				{ headers: RUN_SCOPE_HEADERS },
-			);
+		const filesResponse = await fetch(
+			`${base}/runs/01HS7Z6E5R4W6NED8MH4D9Y6A0/files`,
+			{ headers: RUN_SCOPE_HEADERS },
+		);
 		expect(filesResponse.status).toBe(200);
 		const payload = (await filesResponse.json()) as {
 			workspaceRef?: { sha256: string };

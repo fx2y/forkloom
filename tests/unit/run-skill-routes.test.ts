@@ -108,9 +108,9 @@ describe("run skill routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/skills`, {
-				headers: RUN_SCOPE_HEADERS,
-			});
+		const response = await fetch(`${base}/runs/${RUN_ID}/skills`, {
+			headers: RUN_SCOPE_HEADERS,
+		});
 		expect(response.status).toBe(200);
 		expect(await response.json()).toEqual({
 			skills: [
@@ -134,14 +134,14 @@ describe("run skill routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/skills/preview`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({ skillName: "policy-qa", args: "region=us" }),
-			});
+		const response = await fetch(`${base}/runs/${RUN_ID}/skills/preview`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({ skillName: "policy-qa", args: "region=us" }),
+		});
 		expect(response.status).toBe(200);
 		expect(await response.json()).toEqual({
 			skillName: "policy-qa",
@@ -160,14 +160,14 @@ describe("run skill routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/skills/preview`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({ skillName: "missing" }),
-			});
+		const response = await fetch(`${base}/runs/${RUN_ID}/skills/preview`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({ skillName: "missing" }),
+		});
 		expect(response.status).toBe(404);
 		expect(await response.json()).toEqual({ error: "skill not found" });
 	});

@@ -614,35 +614,35 @@ describe("web run sandbox flow", () => {
 		if (!resolveButton) {
 			throw new Error("missing resolve button");
 		}
-			resolveButton.click();
-			await vi.waitFor(() => {
-				expect(
-					root.querySelector("[data-run-doc-resolve]")?.textContent,
-				).toContain("Total: $19.99");
-			});
-
-			const publishButton =
-				root.querySelector<HTMLButtonElement>("[data-run-publish]");
-			if (!publishButton) {
-				throw new Error("missing publish button");
-			}
-			publishButton.click();
-			await vi.waitFor(() => {
-				expect(fetchImpl).toHaveBeenCalledWith(
-					`/runs/${runId}/publish`,
-					expect.objectContaining({
-						method: "POST",
-						body: JSON.stringify({
-							kind: "policy",
-							key: "policy/default",
-							scope: "team",
-							writeTarget: "ws",
-							publishTarget: "org",
-						}),
-					}),
-				);
-			});
+		resolveButton.click();
+		await vi.waitFor(() => {
+			expect(
+				root.querySelector("[data-run-doc-resolve]")?.textContent,
+			).toContain("Total: $19.99");
 		});
+
+		const publishButton =
+			root.querySelector<HTMLButtonElement>("[data-run-publish]");
+		if (!publishButton) {
+			throw new Error("missing publish button");
+		}
+		publishButton.click();
+		await vi.waitFor(() => {
+			expect(fetchImpl).toHaveBeenCalledWith(
+				`/runs/${runId}/publish`,
+				expect.objectContaining({
+					method: "POST",
+					body: JSON.stringify({
+						kind: "policy",
+						key: "policy/default",
+						scope: "team",
+						writeTarget: "ws",
+						publishTarget: "org",
+					}),
+				}),
+			);
+		});
+	});
 
 	const liveOnly = process.env.FORKLOOM_LIVE_WEB_E2E === "1";
 	(liveOnly ? it : it.skip)(

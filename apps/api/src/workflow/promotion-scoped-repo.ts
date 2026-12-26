@@ -36,7 +36,9 @@ export type WsSourceInput = {
 };
 
 export type PromotionScopedRepo = {
-	loadMemberSource(input: MemberSourceInput): Promise<PromotionSourceRow | null>;
+	loadMemberSource(
+		input: MemberSourceInput,
+	): Promise<PromotionSourceRow | null>;
 	copyMemberToWs(
 		input: MemberSourceInput,
 		source: PromotionSourceRow,
@@ -125,7 +127,9 @@ export function createPromotionScopedRepo(
 				return result.rows[0]?.body_artifact_sha ?? null;
 			});
 		},
-		async loadWsSource(input: WsSourceInput): Promise<PromotionSourceRow | null> {
+		async loadWsSource(
+			input: WsSourceInput,
+		): Promise<PromotionSourceRow | null> {
 			return withTenantScope(pool, async (db) => {
 				const result = await db.query<PromotionSourceRow>(
 					`select body_artifact_sha

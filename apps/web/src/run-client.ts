@@ -278,8 +278,8 @@ export async function fetchRunFiles(
 	workspaceRef?: { sha256: string } | undefined;
 	workspace_manifest: {
 		version: 1;
-			entries: Array<{ path: string; bytes: number; sha256: string }>;
-		};
+		entries: Array<{ path: string; bytes: number; sha256: string }>;
+	};
 }> {
 	const response = await fetchRunScoped(deps, `/runs/${runId}/files`);
 	return readJson(response, `fetch run files ${runId}`);
@@ -292,8 +292,8 @@ export async function exportRunFiles(
 	workspace_export: { sha256: string };
 	workspace_manifest: {
 		version: 1;
-			entries: Array<{ path: string; bytes: number; sha256: string }>;
-		};
+		entries: Array<{ path: string; bytes: number; sha256: string }>;
+	};
 }> {
 	const response = await fetchRunScoped(deps, `/runs/${runId}/files/export`, {
 		method: "POST",

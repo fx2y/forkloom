@@ -97,15 +97,18 @@ describe("RunService publishObject", () => {
 				memberId: "member-1",
 			}),
 		);
-		const startSpy = vi
-			.spyOn(DBOS, "startWorkflow")
-			.mockImplementation(((workflow: unknown, opts: { workflowID: string }) => {
-				return async (input: unknown) => ({
-					getResult: async () =>
-						(workflow as (arg: unknown) => Promise<{ sha: string | null }>)(input),
-					workflowID: opts.workflowID,
-				});
-			}) as never);
+		const startSpy = vi.spyOn(DBOS, "startWorkflow").mockImplementation(((
+			workflow: unknown,
+			opts: { workflowID: string },
+		) => {
+			return async (input: unknown) => ({
+				getResult: async () =>
+					(workflow as (arg: unknown) => Promise<{ sha: string | null }>)(
+						input,
+					),
+				workflowID: opts.workflowID,
+			});
+		}) as never);
 
 		const published = await service.publishObject({
 			runId: RUN_ID,
@@ -128,7 +131,9 @@ describe("RunService publishObject", () => {
 		vi.spyOn(DBOS, "startWorkflow").mockImplementation(((workflow: unknown) => {
 			return async (input: unknown) => ({
 				getResult: async () =>
-					(workflow as (arg: unknown) => Promise<{ sha: string | null }>)(input),
+					(workflow as (arg: unknown) => Promise<{ sha: string | null }>)(
+						input,
+					),
 			});
 		}) as never);
 

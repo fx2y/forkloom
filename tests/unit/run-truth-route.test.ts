@@ -96,10 +96,10 @@ describe("run truth route", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/truth`, {
-				headers: RUN_SCOPE_HEADERS,
-			});
-			expect(response.status).toBe(200);
+		const response = await fetch(`${base}/runs/${RUN_ID}/truth`, {
+			headers: RUN_SCOPE_HEADERS,
+		});
+		expect(response.status).toBe(200);
 		const payload = (await response.json()) as {
 			run: { runId: string; status: string };
 		};
@@ -113,22 +113,24 @@ describe("run truth route", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(
-				`${base}/runs/01HS7Z6E5R4W6NED8MH4D9Y6A1/truth`,
-				{ headers: RUN_SCOPE_HEADERS },
-			);
-			expect(response.status).toBe(404);
-			expect(await response.json()).toEqual({ error: "run not found" });
-		});
+		const response = await fetch(
+			`${base}/runs/01HS7Z6E5R4W6NED8MH4D9Y6A1/truth`,
+			{ headers: RUN_SCOPE_HEADERS },
+		);
+		expect(response.status).toBe(404);
+		expect(await response.json()).toEqual({ error: "run not found" });
+	});
 
-		it("rejects run routes when scope headers are missing", async () => {
-			const address = server.address();
-			if (!address || typeof address === "string") {
-				throw new Error("failed to bind test server");
-			}
-			const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/truth`);
-			expect(response.status).toBe(401);
-			expect(await response.json()).toEqual({ error: "x-org-id header required" });
+	it("rejects run routes when scope headers are missing", async () => {
+		const address = server.address();
+		if (!address || typeof address === "string") {
+			throw new Error("failed to bind test server");
+		}
+		const base = `http://127.0.0.1:${address.port}`;
+		const response = await fetch(`${base}/runs/${RUN_ID}/truth`);
+		expect(response.status).toBe(401);
+		expect(await response.json()).toEqual({
+			error: "x-org-id header required",
 		});
 	});
+});

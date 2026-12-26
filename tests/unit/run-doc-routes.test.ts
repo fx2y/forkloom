@@ -113,14 +113,14 @@ describe("run doc routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/doc/search`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({ query: "invoice total", scope: "*" }),
-			});
+		const response = await fetch(`${base}/runs/${RUN_ID}/doc/search`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({ query: "invoice total", scope: "*" }),
+		});
 		expect(response.status).toBe(200);
 		const payload = (await response.json()) as {
 			hits: Array<{ spans: unknown[] }>;
@@ -134,14 +134,14 @@ describe("run doc routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/doc/ingest`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({
-					mime: "application/pdf",
+		const response = await fetch(`${base}/runs/${RUN_ID}/doc/ingest`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({
+				mime: "application/pdf",
 				bodyBase64: Buffer.from("pdf-bytes", "utf8").toString("base64"),
 			}),
 		});
@@ -160,14 +160,14 @@ describe("run doc routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/doc/resolve`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({
-					span: {
+		const response = await fetch(`${base}/runs/${RUN_ID}/doc/resolve`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({
+				span: {
 					docSha: "a".repeat(64),
 					parseId: "parse:1",
 					page: 1,
@@ -190,14 +190,14 @@ describe("run doc routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/doc/resolve`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({
-					span: {
+		const response = await fetch(`${base}/runs/${RUN_ID}/doc/resolve`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({
+				span: {
 					docSha: "a".repeat(64),
 					parseId: "parse:1",
 					page: 1,
@@ -219,14 +219,14 @@ describe("run doc routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/doc/search`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({ query: "  ", scope: "*" }),
-			});
+		const response = await fetch(`${base}/runs/${RUN_ID}/doc/search`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({ query: "  ", scope: "*" }),
+		});
 		expect(response.status).toBe(400);
 		expect(await response.json()).toEqual({
 			error: "doc search query is required",
@@ -239,14 +239,14 @@ describe("run doc routes", () => {
 			throw new Error("failed to bind test server");
 		}
 		const base = `http://127.0.0.1:${address.port}`;
-			const response = await fetch(`${base}/runs/${RUN_ID}/doc/ingest`, {
-				method: "POST",
-				headers: {
-					...RUN_SCOPE_HEADERS,
-					"content-type": "application/json",
-				},
-				body: JSON.stringify({ mime: "application/pdf" }),
-			});
+		const response = await fetch(`${base}/runs/${RUN_ID}/doc/ingest`, {
+			method: "POST",
+			headers: {
+				...RUN_SCOPE_HEADERS,
+				"content-type": "application/json",
+			},
+			body: JSON.stringify({ mime: "application/pdf" }),
+		});
 		expect(response.status).toBe(400);
 		expect(await response.json()).toEqual({
 			error: "doc ingest bodyBase64 is required",

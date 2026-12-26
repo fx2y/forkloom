@@ -1,7 +1,7 @@
 import { DBOS } from "@dbos-inc/dbos-sdk";
 import {
-	createPromotionScopedRepo,
 	type PromotionSourceRow,
+	createPromotionScopedRepo,
 } from "./promotion-scoped-repo";
 
 type PromoteWsToOrgStep = "loadSource" | "copyRef" | "copyProvenance";
@@ -38,7 +38,10 @@ type PromoteWsToOrgRepo = {
 		input: PromoteWsToOrgInput,
 		source: PromotionSourceRow,
 	): Promise<string | null>;
-	copyProvenance(_input: PromoteWsToOrgInput, _sha: string | null): Promise<void>;
+	copyProvenance(
+		_input: PromoteWsToOrgInput,
+		_sha: string | null,
+	): Promise<void>;
 };
 
 function createPgRepo(databaseUrl: string): PromoteWsToOrgRepo {
@@ -69,8 +72,12 @@ export async function executePromoteWsToOrg(
 	steps: PromoteWsToOrgStepRunner = dbosStepRunner,
 ): Promise<PromoteWsToOrgOutput> {
 	const repo = deps.repo ?? createPgRepo(deps.databaseUrl);
-	const source = await steps.runStep("loadSource", () => repo.loadSource(input));
-	const copied = await steps.runStep("copyRef", () => repo.copyRef(input, source));
+	const source = await steps.runStep("loadSource", () =>
+		repo.loadSource(input),
+	);
+	const copied = await steps.runStep("copyRef", () =>
+		repo.copyRef(input, source),
+	);
 	await steps.runStep("copyProvenance", async () => {
 		await repo.copyProvenance(input, copied);
 		return copied;

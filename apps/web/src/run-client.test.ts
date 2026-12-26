@@ -50,7 +50,7 @@ describe("run-client doc methods", () => {
 				query: "invoice",
 				scope: "*",
 			}),
-			});
+		});
 	});
 
 	it("adds explicit tenancy headers for /runs requests when resolver is provided", async () => {

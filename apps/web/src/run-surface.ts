@@ -15,11 +15,11 @@ import {
 	fetchRunSkills,
 	fetchRunTruth,
 	parseRunEvent,
-	publishRunObject,
 	postRunCommand,
 	postRunDocResolve,
 	postRunDocSearch,
 	postRunSkillPreview,
+	publishRunObject,
 } from "./run-client";
 import {
 	canAbortRun,
@@ -668,11 +668,11 @@ export function mountRunSurface(
 			resolvingSpanKey = key;
 			errorMessage = "";
 			update();
-				const resolved = await postRunDocResolve(
-					runClientDeps,
-					state.run.runId,
-					span,
-				);
+			const resolved = await postRunDocResolve(
+				runClientDeps,
+				state.run.runId,
+				span,
+			);
 			if (!resolved) {
 				errorMessage = "span not found";
 				return;
@@ -929,8 +929,7 @@ export function mountRunSurface(
 		commandInput.disabled = sending || run == null;
 		publishButton.disabled = publishing || sending || !canPublish;
 		publishButton.textContent = publishing ? "Publishing..." : "Publish";
-		publishStatusNode.textContent =
-			publishStatus || "No publish action yet.";
+		publishStatusNode.textContent = publishStatus || "No publish action yet.";
 	};
 
 	const refreshRunFiles = async (runId: string) => {
@@ -961,7 +960,7 @@ export function mountRunSurface(
 		loadingSkills = true;
 		update();
 		try {
-				const result = await fetchRunSkills(runClientDeps, runId);
+			const result = await fetchRunSkills(runClientDeps, runId);
 			state = hydrateRunSkills(state, result.skills);
 		} finally {
 			loadingSkills = false;
@@ -1090,7 +1089,7 @@ export function mountRunSurface(
 				memberId,
 				writeTarget,
 			});
-				await createRun(runClientDeps, {
+			await createRun(runClientDeps, {
 				runId,
 				scope: state.selectedScope,
 				userMsg: prompt,
@@ -1101,10 +1100,10 @@ export function mountRunSurface(
 				writeTarget,
 				profile: runProfile.value as "safe" | "std" | "priv",
 			});
-				state = hydrateRunState(
-					initialRunViewState,
-					await fetchRun(runClientDeps, runId),
-				);
+			state = hydrateRunState(
+				initialRunViewState,
+				await fetchRun(runClientDeps, runId),
+			);
 			selectedResolvedSpanKey = null;
 			await refreshRunSkills(runId);
 			await refreshRunTruth(runId);
@@ -1139,7 +1138,7 @@ export function mountRunSurface(
 			searchingDocs = true;
 			errorMessage = "";
 			update();
-				const search = await postRunDocSearch(runClientDeps, state.run.runId, {
+			const search = await postRunDocSearch(runClientDeps, state.run.runId, {
 				query,
 				scope,
 				limit: 20,
@@ -1182,14 +1181,14 @@ export function mountRunSurface(
 			previewingSkill = true;
 			errorMessage = "";
 			update();
-				const preview = await postRunSkillPreview(
-					runClientDeps,
-					state.run.runId,
-					{
+			const preview = await postRunSkillPreview(
+				runClientDeps,
+				state.run.runId,
+				{
 					skillName,
 					args: skillArgsInput.value.trim() || undefined,
-					},
-				);
+				},
+			);
 			if (!preview) {
 				errorMessage = `skill not found: ${skillName}`;
 				return;
@@ -1243,7 +1242,7 @@ export function mountRunSurface(
 			errorMessage = "";
 			update();
 			const runId = state.run.runId;
-				const published = await publishRunObject(runClientDeps, runId, {
+			const published = await publishRunObject(runClientDeps, runId, {
 				kind,
 				key,
 				scope: state.selectedScope,
@@ -1283,7 +1282,7 @@ export function mountRunSurface(
 			sending = true;
 			errorMessage = "";
 			update();
-				await postRunCommand(runClientDeps, state.run.runId, {
+			await postRunCommand(runClientDeps, state.run.runId, {
 				kind,
 				payload: { text },
 			});
@@ -1311,7 +1310,7 @@ export function mountRunSurface(
 			sending = true;
 			errorMessage = "";
 			update();
-				await postRunCommand(runClientDeps, state.run.runId, {
+			await postRunCommand(runClientDeps, state.run.runId, {
 				kind: "steer",
 				payload: { text },
 			});
@@ -1333,7 +1332,7 @@ export function mountRunSurface(
 			sending = true;
 			errorMessage = "";
 			update();
-				await postRunCommand(runClientDeps, state.run.runId, {
+			await postRunCommand(runClientDeps, state.run.runId, {
 				kind: "approve",
 			});
 		} catch (error) {
@@ -1353,7 +1352,7 @@ export function mountRunSurface(
 			sending = true;
 			errorMessage = "";
 			update();
-				await postRunCommand(runClientDeps, state.run.runId, {
+			await postRunCommand(runClientDeps, state.run.runId, {
 				kind: "abort",
 			});
 		} catch (error) {
@@ -1374,7 +1373,7 @@ export function mountRunSurface(
 			sending = true;
 			errorMessage = "";
 			update();
-				const exported = await exportRunFiles(runClientDeps, runId);
+			const exported = await exportRunFiles(runClientDeps, runId);
 			state = {
 				...state,
 				artifacts: appendExportArtifact(

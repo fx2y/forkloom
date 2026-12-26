@@ -164,7 +164,9 @@ type RunSkillDeps = {
 };
 
 type RunPromotionDeps = {
-	promoteMemberToWs(input: PromoteMemberToWsInput): Promise<PromoteMemberToWsOutput>;
+	promoteMemberToWs(
+		input: PromoteMemberToWsInput,
+	): Promise<PromoteMemberToWsOutput>;
 	promoteWsToOrg(input: PromoteWsToOrgInput): Promise<PromoteWsToOrgOutput>;
 };
 
@@ -568,7 +570,10 @@ export class RunService {
 			);
 		}
 		if (input.publishTarget === run.spec.writeTarget) {
-			throw new HttpError(409, "publishTarget must promote beyond current writeTarget");
+			throw new HttpError(
+				409,
+				"publishTarget must promote beyond current writeTarget",
+			);
 		}
 		const promotion = this.requirePromotionDeps();
 		const fromTarget = run.spec.writeTarget;
@@ -599,7 +604,10 @@ export class RunService {
 		}
 		if (fromTarget === "ws" && input.publishTarget === "org") {
 			if (!run.spec.wsId) {
-				throw new HttpError(409, "run spec is missing wsId for ws->org publish");
+				throw new HttpError(
+					409,
+					"run spec is missing wsId for ws->org publish",
+				);
 			}
 			const workflowID = `publish:w2o:${run.runId}:${kind}:${key}`;
 			const handle = await DBOS.startWorkflow(promotion.promoteWsToOrg, {
